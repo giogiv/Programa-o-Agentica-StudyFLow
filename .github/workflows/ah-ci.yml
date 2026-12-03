@@ -1,0 +1,18 @@
+# Gerado pelo agent-harness (ah init). Para personalizar, apague esta linha: o init deixa de reescrever o arquivo.
+name: ah-ci
+
+on:
+  pull_request:
+  push:
+    branches: [ 'dev' ]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'echo "defina ci.comandoDeTeste em .harness/config.json"'
