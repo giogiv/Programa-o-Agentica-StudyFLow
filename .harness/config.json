@@ -34,7 +34,8 @@
     "modelo": true,
     "baia": true,
     "identidade": {
-      "origem": "https://github.com/elderbernardiifsul/agent-harness-identidade.git"
+      "origem": "https://github.com/elderbernardiifsul/agent-harness-identidade.git",
+      "versao": "v0.3.0"
     }
   },
   "fuso": "America/Sao_Paulo",
