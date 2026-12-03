@@ -32,7 +32,10 @@
     },
     "registros": true,
     "modelo": true,
-    "baia": true
+    "baia": true,
+    "identidade": {
+      "origem": "https://github.com/elderbernardiifsul/agent-harness-identidade.git"
+    }
   },
   "fuso": "America/Sao_Paulo",
   "sessoes": {

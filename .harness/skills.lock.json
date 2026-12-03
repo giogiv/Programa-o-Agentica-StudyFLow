@@ -12,9 +12,11 @@
       "commit": null,
       "versao": "0.4.0",
       "skills": [
+        "identidade",
         "preparar-projeto"
       ],
       "arquivos": {
+        "identidade/SKILL.md": "3de38d5fcf5a43ea5f37603c2972680b6977ce8e5f3a55edab3dc38f7bab75d6",
         "preparar-projeto/SKILL.md": "c360b6c939f382b9c8a8fb40f5337e4a3ad25e1a4e4b46fb6d9f6963e2c8dbd3"
       }
     },
