@@ -5,3 +5,29 @@ Este projeto usa o agent-harness. O `tools/ah` gerencia as frentes, os worktrees
 
 Se o agente em uso não é o Claude Code, as travas automáticas não valem até existir adaptador para ele. O roteiro em `.harness/nucleo/docs/agentes/README.md` reúne o contrato, o exemplo do Claude Code e o passo a passo para escrever e provar o adaptador de outro agente. `tools/ah doctor` informa se o agente em uso tem adaptador.
 <!-- agent-harness: fim -->
+
+<!-- agent-harness/metodo: início (o tools/ah metodo instalar reescreve este trecho; escreva fora das marcas) -->
+## Método de trabalho
+
+As skills do método ficam na pasta de cada agente: `.claude/skills/` (Claude Code) e `.agents/skills/` (Codex e OpenCode). A trava `.harness/skills.lock.json` registra de que coleção e commit veio cada skill e o hash de cada arquivo. Skill mudada à mão faz o `tools/ah doctor` avisar, e a próxima instalação recusa sobrescrevê-la.
+
+- **Escolha a trilha antes de começar.** O método (trilhas, quem cuida de cada etapa, nível de modelo, quando guardar os registros) está em `docs/agents/metodo.md`.
+- **Começo da sessão.** Rode `tools/ah doctor` no começo da sessão e siga o "Faça" de cada aviso.
+- **Registros.** Com a extensão registros ligada, rode `tools/ah registros guardar` depois da revisão final da skill de execução, no lugar do passo em que ela apaga a pasta do plano, e antes do `tools/ah close` (detalhe em `docs/agents/metodo.md`).
+- **Nomes com prefixo.** Onde uma skill cita `superpowers:<nome>` ou `mattpocock-skills:<nome>`, use a skill `<nome>` do projeto.
+- **Worktree e encerramento são do harness (`tools/ah`).** O trabalho acontece no worktree da frente, aberto por `tools/ah open`. Integre e feche como em `docs/agents/sessoes-paralelas.md`, passos 4 e 5; para passar a frente sem fechá-la, `tools/ah handoff`.
+- **Tickets, rótulos e domínio.** Como usar o rastreador de tickets: `docs/agents/issue-tracker.md`. Rótulos de triagem: `docs/agents/triage-labels.md`. Vocabulário e decisões do domínio: `docs/agents/domain.md`.
+- **Identidade visual.** Projeto com interface: o repositório de identidade e como criá-lo ou referenciá-lo estão em `.harness/nucleo/docs/referencia/identidade-visual.md`.
+- **Reparar.** A skill `preparar-projeto` refaz ou repara a instalação.
+- **A voz da Baia.** Ao concluir uma entrega (plano aprovado, frente fechada, versão lançada), você pode encerrar com uma frase curta como a Baia, a puma do Baia Harness: no máximo uma por entrega, até 12 palavras, ligada ao que aconteceu; nunca em recusa, erro ou no meio de um passo.
+
+Skills citadas pelas instaladas, mas que não estão no projeto:
+
+| Skill citada | Quem cita | No lugar |
+|---|---|---|
+| `using-git-worktrees` | writing-plans, subagent-driven-development, executing-plans | o worktree é o da frente, aberto por `tools/ah open` |
+| `finishing-a-development-branch` | subagent-driven-development, executing-plans | integrar e fechar como em `docs/agents/sessoes-paralelas.md`, passos 4 e 5, ou `tools/ah handoff` |
+| `using-superpowers` | executing-plans | este AGENTS.md faz esse papel |
+| `writing-skills` | test-driven-development | não instalada; para escrever skill, siga a documentação do agente |
+| `setup-matt-pocock-skills` | to-tickets, wayfinder, triage | já feito pelo `tools/ah metodo instalar` (`docs/agents/issue-tracker.md`, `triage-labels.md`, `domain.md`) |
+<!-- agent-harness/metodo: fim -->

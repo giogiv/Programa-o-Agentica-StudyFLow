@@ -24,7 +24,16 @@
   "agentes": [
     "claude-code"
   ],
-  "extensoes": {},
+  "extensoes": {
+    "metodo": {
+      "agentes": [
+        "claude-code"
+      ]
+    },
+    "registros": true,
+    "modelo": true,
+    "baia": true
+  },
   "fuso": "America/Sao_Paulo",
   "sessoes": {
     "prazoDoSinalMin": 120
