@@ -49,11 +49,14 @@ execute o plano
 - O módulo exporta as funções para Node e publica `window.JogoMemoria` no navegador.
 
 **Passos:**
-- [ ] Escrever testes para níveis, quantidade e duplicidade dos objetos, e ordem embaralhada com geradores determinísticos.
-- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar falhas por funções ausentes.
-- [ ] Implementar criação do baralho e transições de carta; rejeitar nível desconhecido com `RangeError`.
-- [ ] Testar pares iguais, tentativas, pares diferentes, bloqueio, clique repetido, carta encontrada e conclusão.
-- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar aprovação.
+- [ ] Escrever testes de `criarPartida` para níveis, quantidade e duplicidade dos objetos, embaralhamento determinístico e nível desconhecido.
+- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar falha de asserção porque `jogo.js`/`criarPartida` ainda não existe.
+- [ ] Implementar objetos, níveis e `criarPartida`; rejeitar nível desconhecido com `RangeError`.
+- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar aprovação dos testes de criação.
+- [ ] Escrever testes de `virarCarta` e `ocultarErro` para pares iguais, tentativas, pares diferentes, bloqueio, clique repetido, carta encontrada e conclusão.
+- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar falha de asserção para as transições ainda ausentes.
+- [ ] Implementar `virarCarta` e `ocultarErro` como transições imutáveis.
+- [ ] Rodar `node --test teste/jogo.test.cjs`; confirmar aprovação de toda a suíte.
 - [ ] Commitar como `feat: implementa regras do jogo da memória`.
 
 ### Task 2: Telas, cartas e interação no navegador
