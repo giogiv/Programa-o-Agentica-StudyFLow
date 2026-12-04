@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f682b">
+  <title>Jogo da memória</title>
+  <link rel="stylesheet" href="identidade/identidade.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="jogo.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <img class="cabecalho__marca" src="identidade/marca/icone.svg" alt="">
+    <h1>Jogo da memória</h1>
+  </header>
+
+  <main class="aplicacao">
+    <section id="tela-inicial" aria-labelledby="titulo-inicial">
+      <h2 id="titulo-inicial">Escolha um nível</h2>
+      <p>Encontre os pares no seu ritmo.</p>
+      <div class="niveis" aria-label="Níveis do jogo">
+        <button id="nivel-facil" type="button" data-nivel="facil">
+          Fácil <span>3 pares</span>
+        </button>
+        <button id="nivel-medio" type="button" data-nivel="medio">
+          Médio <span>5 pares</span>
+        </button>
+        <button id="nivel-dificil" type="button" data-nivel="dificil">
+          Difícil <span>7 pares</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="tela-jogo" aria-labelledby="titulo-jogo" hidden>
+      <div class="barra-jogo">
+        <div>
+          <h2 id="titulo-jogo">Encontre os pares</h2>
+          <p id="tentativas" aria-live="polite">Tentativas: 0</p>
+        </div>
+        <button id="voltar-inicio" class="botao-secundario" type="button">
+          Voltar ao início
+        </button>
+      </div>
+      <p id="status-jogo" class="aviso-jogo" aria-live="polite"></p>
+      <div id="tabuleiro" class="tabuleiro" aria-label="Cartas do jogo"></div>
+    </section>
+
+    <section id="tela-final" aria-labelledby="titulo-final" aria-live="polite" hidden>
+      <h2 id="titulo-final">Parabéns!</h2>
+      <p>Você encontrou todos os pares.</p>
+      <p id="resultado-tentativas"></p>
+      <button id="voltar-jogo" type="button">Voltar à escolha de nível</button>
+    </section>
+  </main>
+</body>
+</html>
